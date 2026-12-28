@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&family=Courier+Prime&family=EB+Garamond&family=Gelasio&family=Libre+Baskerville&family=Open+Sans&family=Roboto&family=Shadows+Into+Light&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat&family=Patrick+Hand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+/* Emmo colours and fonts. Use them as bg-cream, text-plum, font-title, etc. */
+@theme {
+  --color-cream: #fff8ee;
+  --color-blush: #ffd6e4;
+  --color-lavender: #e4d9fb;
+  --color-sky: #d5ecfb;
+  --color-plum: #4b3560;
+  --color-rose: #b83d6f;
+  --font-title: 'Fraunces', Georgia, serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-cream);
+  color: var(--color-plum);
+  font-family: var(--font-body);
+}
+
+.page-in { animation: page-in 0.3s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }
+
+.mood-pop { animation: mood-pop 0.55s cubic-bezier(0.3, 1.4, 0.6, 1) backwards; }
+@keyframes mood-pop { from { left: 50%; top: 50%; opacity: 0; scale: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .mood-pop { animation: none; } }
