@@ -18,7 +18,7 @@ export default function MoodPicker({ onPick, onClose }) {
     <div role="dialog" aria-modal="true" aria-label="Choose your mood" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-cream">
       <div className="relative aspect-square w-[min(94vw,26rem,75dvh)]">
         <p className="absolute top-1/2 left-1/2 w-2/5 -translate-x-1/2 -translate-y-1/2 text-center font-title text-xl">
-          How’s your day?
+          How’s your little heart today?
         </p>
         {moods.map((mood, i) => {
           // Spread the 8 faces evenly around a circle

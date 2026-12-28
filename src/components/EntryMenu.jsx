@@ -15,7 +15,7 @@ export default function EntryMenu({ entry }) {
   const navigate = useNavigate()
 
   async function remove() {
-    if (!window.confirm('Delete this diary for good?')) return
+    if (!window.confirm('Wanna delete this one forever? It can’t come back.')) return
     setBusy(true)
     // .select() tells us a row was really deleted
     const { error } = await supabase.from('entries').delete().eq('id', entry.id).select().single()

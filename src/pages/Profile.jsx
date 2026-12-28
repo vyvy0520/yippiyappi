@@ -1,3 +1,4 @@
+import PackPicker from '../components/PackPicker.jsx'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { supabase } from '../lib/supabase.js'
@@ -147,6 +148,7 @@ export default function Profile() {
           </section>
         </>
       )}
+      <PackPicker />
       <button type="button" onClick={logout} className={card + ' font-extrabold text-rose'}>Log out</button>
     </div>
   )

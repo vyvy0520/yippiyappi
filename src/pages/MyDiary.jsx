@@ -86,7 +86,7 @@ export default function MyDiary() {
         })}
       </div>
       {error && <p role="alert" className="text-rose">Could not load: {error}</p>}
-      {!entries && !error && <p className="text-center">Loading your days…</p>}
+      {!entries && !error && <p className="text-center">Gathering your little days…</p>}
       {picking && <MoodPicker onClose={() => setPicking('')} onPick={(x) => navigate('/write/' + x.id + '?date=' + picking)} />}
     </div>
   )

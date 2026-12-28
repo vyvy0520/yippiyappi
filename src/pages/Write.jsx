@@ -8,7 +8,11 @@ import MoodFace from '../components/MoodFace.jsx'
 import Polaroid from '../components/Polaroid.jsx'
 import MoodPicker from '../components/MoodPicker.jsx'
 
+const hints = ['Wanna tell me about your day?', 'What’s going on in that little head of yours?', 'No pressure, just let it out…', 'Anything you’d like to get off your chest?']
+
 export default function Write() {
+  // A different gentle nudge each time you open the page
+  const [hint] = useState(() => hints[Math.floor(Math.random() * hints.length)])
   const { moodId } = useParams()
   const navigate = useNavigate()
   const [moodPick, setMoodPick] = useState(moodId)
@@ -67,7 +71,7 @@ export default function Write() {
   }
 
   function discard() {
-    if (!changed || window.confirm('Discard your changes?')) navigate('/')
+    if (!changed || window.confirm('Sooo, toss your little changes?')) navigate('/')
   }
 
   async function publish() {
@@ -120,9 +124,9 @@ export default function Write() {
         <h1 className="font-title text-3xl">{mood.label} {mood.emoji}</h1>
         <p>{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
       </header>
-      {status !== 'ready' && !error && <p className="text-center">{status === 'saving' ? 'Publishing…' : 'Loading…'}</p>}
+      {status !== 'ready' && !error && <p className="text-center">{status === 'saving' ? 'Tucking it in…' : 'Loading…'}</p>}
       {error && <p role="alert" className="text-rose">{error}</p>}
-      <textarea aria-label="Write about your day" placeholder="Write about your day…" rows={8} maxLength={10000}
+      <textarea aria-label="Write about your day" placeholder={hint} rows={8} maxLength={10000}
         disabled={status !== 'ready'} value={content} onChange={(e) => { setContent(e.target.value); setChanged(true) }}
         style={{ fontFamily: fonts[font].family }} className="w-full rounded-3xl bg-white p-5 text-lg shadow-lg shadow-plum/10" />
       <div className="flex gap-3">

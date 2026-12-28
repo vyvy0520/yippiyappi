@@ -1,3 +1,4 @@
+import { usePack } from '../lib/pack.js'
 // Each face is drawn with SVG: paths are lines, circles are dots
 const line = { fill: 'none', stroke: '#2d2433', strokeWidth: 3.5, strokeLinecap: 'round', strokeLinejoin: 'round' }
 const dots = (
@@ -24,11 +25,17 @@ const faces = {
   tired: <><path {...line} d="M29 49h14M57 49h14" /><ellipse cx="50" cy="68" rx="6" ry="8" fill="#2d2433" /><path {...line} strokeWidth="2.5" d="M73 18h10l-10 11h10" /></>,
 }
 
-export default function MoodFace({ mood, className = '' }) {
+function OriginalFace({ mood, className = '' }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       <path fill={mood.color} d="M51 7C77 6 95 26 94 51S77 95 49 94 6 77 6 52 25 8 51 7Z" />
       {faces[mood.id]}
     </svg>
   )
+}
+
+export default function MoodFace({ mood, className = '' }) {
+  const pack = usePack()
+  if (pack !== 'duck' && pack !== 'fox') return <OriginalFace mood={mood} className={className} />
+  return <img src={'/moods/' + pack + '-' + mood.id + '.webp'} alt="" className={'aspect-square object-contain ' + className} />
 }

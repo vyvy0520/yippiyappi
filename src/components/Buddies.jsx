@@ -1,38 +1,42 @@
-// A big soft duck and a little fox snuggled up
-const ink = { stroke: '#8a6350', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' }
+// Your own illustration, cut into layers and gently animated
+const css = `
+.mascot g { transform-box: fill-box; transform-origin: 50% 100%; }
+.duck { animation: breathe 4.2s ease-in-out infinite; }
+.fox { animation: breathe 3.6s ease-in-out -1s infinite; }
+@keyframes breathe { 50% { transform: translateY(-7px) scale(1.008, 1.018); } }
+.mascot .blink { opacity: 0; animation: blink 5s infinite; }
+.fox .blink { animation-delay: 1.7s; }
+@keyframes blink { 0%, 95%, 100% { opacity: 0; } 96%, 98% { opacity: 1; } }
+.sway { animation: sway 4s ease-in-out infinite; }
+@keyframes sway { 50% { transform: translate(5px, -9px) rotate(4deg); } }
+.mascot .twinkle { transform-origin: center; animation: twinkle 2.8s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: 0.4; transform: scale(0.75); } }
+.fall { opacity: 0; animation: fall 9s linear infinite; }
+@keyframes fall { 10%, 75% { opacity: 1; } 100% { opacity: 0; transform: translate(50px, 760px) rotate(160deg); } }
+@media (prefers-reduced-motion: reduce) { .mascot g { animation: none !important; } }
+`
 
 export default function Buddies() {
   return (
-    <svg viewBox="0 0 260 160" className="mx-auto w-72 max-w-full" role="img" aria-label="A big duck and a little fox sitting together">
-      <ellipse cx="135" cy="146" rx="112" ry="8" fill="#8a635020" />
-
-      {/* Duck, on the left */}
-      <path {...ink} fill="#fffdf6" d="M29 100q-17-2-19-15 9 4 14 0 4 6 11 4z" />
-      <path {...ink} fill="#fffdf6" d="M96 30c48 0 75 40 75 76 0 29-25 40-75 40s-76-11-76-40c0-36 28-76 76-76z" />
-      <path fill="#efe6d8" opacity="0.7" d="M23 112c6 23 33 31 73 31s66-7 73-28c-1 22-26 29-73 29s-70-9-73-32z" />
-      <path {...ink} fill="#fffdf6" d="M36 93q24-2 34 19-7-1-10 3-4-5-11-2-14-5-13-20z" />
-      <ellipse cx="85" cy="74" rx="4" ry="7.5" fill="#4a3228" />
-      <ellipse cx="129" cy="74" rx="4" ry="7.5" fill="#4a3228" />
-      <path {...ink} fill="#ffbd55" d="M107 80c9 0 12 8 20 11q-6 9-20 9t-20-9c8-3 11-11 20-11z" />
-      <path {...ink} fill="none" d="M91 92q16 5 32 0M96 30q-1-8 2-13" />
-      <path {...ink} fill="#a9c97f" d="M98 19q-18 1-18-12 15-2 18 12zM98 19q3-15 19-13-1 15-19 13z" />
-
-      {/* Little fox, leaning on the duck */}
-      <path {...ink} fill="#f4a460" d="M220 138c28 2 34-22 24-38-12 5-15 17-12 24z" />
-      <path fill="#fff1d6" d="M244 101c-8 3-12 9-13 15l7-3 2 5 7-3q0-8-3-14z" />
-      <path {...ink} fill="#f4a460" d="M155 102 153 72q1-5 6-2l19 16q10-3 20 0l19-16q5-3 6 2l-2 30c8 8 11 17 11 25 0 15-18 20-44 20s-44-5-44-20c0-9 3-18 11-25z" />
-      <path fill="#fff1d6" d="M160 96l-1-17 13 12zM216 96l1-17-13 12zM147 129c10-13 27-12 41-2 14-10 31-11 41 2-1 13-16 17-41 17s-40-4-41-17z" />
-      <ellipse cx="174" cy="114" rx="2.8" ry="5" fill="#4a3228" />
-      <ellipse cx="202" cy="114" rx="2.8" ry="5" fill="#4a3228" />
-      <ellipse cx="188" cy="122" rx="3.5" ry="2.5" fill="#4a3228" />
-      <path {...ink} fill="none" d="M182 127q3 4 6 0 3 4 6 0" />
-
-      <g fill="#ffab97" opacity="0.6">
-        <ellipse cx="68" cy="91" rx="10" ry="6" />
-        <ellipse cx="146" cy="91" rx="10" ry="6" />
-        <ellipse cx="161" cy="125" rx="7" ry="4" />
-        <ellipse cx="215" cy="125" rx="7" ry="4" />
-      </g>
+    <svg viewBox="0 80 1402 990" className="mascot mx-auto h-full w-full" role="img" aria-label="A duck and a fox sitting on the grass">
+      <style>{css}</style>
+      <image href="/mascot/base.webp" x="43" y="659" width="1320" height="374" />
+      <g className="duck"><image href="/mascot/duck.webp" x="177" y="129" width="611" height="740" /><g className="blink"><ellipse cx="469" cy="456" rx="30" ry="36" fill="#fefdfa" /><path d="M445 456q24 18 48 0" fill="none" stroke="#7d4f2a" strokeWidth="10" strokeLinecap="round" /></g><g className="blink"><ellipse cx="657" cy="437" rx="30" ry="36" fill="#fefdfa" /><path d="M633 437q24 18 48 0" fill="none" stroke="#7d4f2a" strokeWidth="10" strokeLinecap="round" /></g></g>
+      <g className="fox"><image href="/mascot/fox.webp" x="675" y="371" width="585" height="531" /><g className="blink"><ellipse cx="853" cy="591" rx="30" ry="36" fill="#febc69" /><path d="M829 591q24 18 48 0" fill="none" stroke="#7d4f2a" strokeWidth="10" strokeLinecap="round" /></g><g className="blink"><ellipse cx="995" cy="602" rx="30" ry="36" fill="#febd6a" /><path d="M971 602q24 18 48 0" fill="none" stroke="#7d4f2a" strokeWidth="10" strokeLinecap="round" /></g></g>
+      <g className="twinkle"><image href="/mascot/d0.webp" x="754" y="192" width="83" height="99" /></g>
+      <g className="sway"><image href="/mascot/d1.webp" x="188" y="230" width="90" height="105" /></g>
+      <g className="sway"><image href="/mascot/d2.webp" x="242" y="243" width="70" height="84" /></g>
+      <g className="twinkle"><image href="/mascot/d3.webp" x="1028" y="256" width="55" height="61" /></g>
+      <g className="sway"><image href="/mascot/d4.webp" x="859" y="271" width="110" height="105" /></g>
+      <g className="sway"><image href="/mascot/d5.webp" x="1004" y="338" width="173" height="35" /></g>
+      <g className="sway"><image href="/mascot/d6.webp" x="1180" y="379" width="23" height="36" /></g>
+      <g className="sway"><image href="/mascot/d7.webp" x="111" y="395" width="107" height="76" /></g>
+      <g className="sway"><image href="/mascot/d8.webp" x="1191" y="427" width="104" height="84" /></g>
+      <g className="sway"><image href="/mascot/d9.webp" x="1260" y="525" width="29" height="29" /></g>
+      <g className="twinkle"><image href="/mascot/d10.webp" x="111" y="547" width="57" height="65" /></g>
+      <g className="fall" style={{ animationDelay: "0s" }}><image href="/mascot/d4.webp" x="150" y="60" width="66" height="63" /></g>
+      <g className="fall" style={{ animationDelay: "-3s" }}><image href="/mascot/d4.webp" x="700" y="60" width="66" height="63" /></g>
+      <g className="fall" style={{ animationDelay: "-6s" }}><image href="/mascot/d4.webp" x="1180" y="60" width="66" height="63" /></g>
     </svg>
   )
 }

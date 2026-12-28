@@ -47,7 +47,7 @@ export default function Read() {
   }, [posts, id])
 
   if (error) return <p role="alert">{error}</p>
-  if (!posts) return <p className="text-center">Opening your days…</p>
+  if (!posts) return <p className="text-center">Flipping to that page…</p>
 
   return (
     <div className="flex flex-col gap-4">
