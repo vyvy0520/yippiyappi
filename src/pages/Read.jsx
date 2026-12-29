@@ -64,7 +64,7 @@ export default function Read() {
                 <p className="pt-1">{date.getMonth() + 1}.{date.getDate()}</p>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <MoodFace mood={mood} className="w-28" />
+                <MoodFace owner={entry.user_id} mood={mood} className="w-28" />
                 <h2 className="text-2xl font-extrabold">{mood.label}</h2>
                 <p className="text-xs">{new Date(entry.created_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</p>
               </div>

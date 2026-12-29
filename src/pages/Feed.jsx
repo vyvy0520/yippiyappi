@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase.js'
 import { links } from '../lib/photos.js'
 import { moods } from '../data/moods.js'
 import { fonts } from '../data/fonts.js'
+import { refreshPacks } from '../lib/pack.js'
 import MoodFace from '../components/MoodFace.jsx'
 import Polaroid from '../components/Polaroid.jsx'
 
@@ -19,6 +20,7 @@ export default function Feed() {
   useEffect(() => {
     let current = true
     async function load() {
+      refreshPacks()
       try {
         const { data: auth } = await supabase.auth.getSession()
         const entries = await supabase.from('entries').select('*').eq('is_shared', true).neq('user_id', auth.session.user.id)
@@ -63,7 +65,7 @@ export default function Feed() {
               <p className="text-right font-extrabold">{post.avatar ? <img src={post.avatar} alt="" className="mb-1 ml-auto size-12 rounded-full object-cover" /> : '🌷 '}{post.name}<br /><span className="text-xs font-normal">{time}</span></p>
             </div>
             <div className="flex flex-col items-center gap-3">
-              <MoodFace mood={mood} className="w-28" />
+              <MoodFace owner={post.user_id} mood={mood} className="w-28" />
               <h2 className="bg-linear-to-t from-sky from-50% to-transparent to-50% px-5 text-2xl font-extrabold">{mood.label}</h2>
             </div>
             <p style={{ fontFamily: fonts[post.font]?.family }} className="mt-5 text-lg break-words whitespace-pre-wrap">{post.content}</p>

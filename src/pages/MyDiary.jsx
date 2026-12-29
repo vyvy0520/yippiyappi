@@ -18,6 +18,8 @@ export default function MyDiary() {
   const year = month.getFullYear()
   const m = month.getMonth()
   const days = new Date(year, m + 1, 0).getDate()
+  const now = new Date()
+  const thisMonth = year === now.getFullYear() && m === now.getMonth()
 
   useEffect(() => {
     let current = true
@@ -54,13 +56,13 @@ export default function MyDiary() {
           <p>{year}</p>
           <h1 className="font-title text-3xl">{month.toLocaleDateString(undefined, { month: 'long' })}</h1>
         </div>
-        <button type="button" aria-label="Next month" onClick={() => change(1)} className="size-11 text-2xl">›</button>
+        <button type="button" aria-label="Next month" onClick={() => change(1)} disabled={thisMonth} className="disabled:opacity-20 size-11 text-2xl">›</button>
       </header>
 
       <div className="grid grid-cols-7 gap-1 text-center text-xs">
         {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => <span key={d} className="font-extrabold">{d}</span>)}
         {Array.from({ length: month.getDay() }, (_, i) => <span key={'blank' + i} />)}
-        {Array.from({ length: days }, (_, i) => {
+        {Array.from({ length: thisMonth ? now.getDate() : days }, (_, i) => {
           const date = key(new Date(year, m, i + 1))
           const list = (entries ?? []).filter((e) => e.entry_date === date)
           const column = (month.getDay() + i) % 7

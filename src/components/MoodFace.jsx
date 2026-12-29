@@ -34,8 +34,8 @@ function OriginalFace({ mood, className = '' }) {
   )
 }
 
-export default function MoodFace({ mood, className = '' }) {
-  const pack = usePack()
+export default function MoodFace({ mood, className = '', owner }) {
+  const pack = usePack(owner)
   if (pack !== 'duck' && pack !== 'fox') return <OriginalFace mood={mood} className={className} />
   return <img src={'/moods/' + pack + '-' + mood.id + '.webp'} alt="" className={'aspect-square object-contain ' + className} />
 }

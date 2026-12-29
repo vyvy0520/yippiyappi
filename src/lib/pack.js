@@ -1,31 +1,39 @@
 import { useSyncExternalStore } from 'react'
 import { supabase } from './supabase.js'
 
+// Everyone's chosen package, by user id
+let packs = {}
+let me = null
 const listeners = new Set()
-let pack = 'original'
-try { pack = localStorage.getItem('mood-pack') || 'original' } catch { /* use original */ }
+const tell = () => listeners.forEach((update) => update())
 
-function show(next) {
-  pack = next
-  try { localStorage.setItem('mood-pack', next) } catch { /* fine without it */ }
-  listeners.forEach((update) => update())
+export async function refreshPacks() {
+  const { data } = await supabase.from('profiles').select('id, mood_pack')
+  if (!data) return
+  packs = Object.fromEntries(data.map((p) => [p.id, p.mood_pack]))
+  tell()
 }
 
 supabase.auth.onAuthStateChange((_event, session) => {
-  if (session) show(session.user.user_metadata.mood_pack || 'original')
+  me = session?.user.id ?? null
+  if (!me) packs = {}
+  // Wait a moment before asking the database, as Supabase recommends
+  else setTimeout(refreshPacks, 0)
 })
 
 export async function choosePack(next) {
-  const before = pack
-  show(next)
-  const { error } = await supabase.auth.updateUser({ data: { mood_pack: next } })
-  if (error) show(before)
+  const { error } = await supabase.from('profiles').update({ mood_pack: next }).eq('id', me).select().single()
+  if (!error) {
+    packs = { ...packs, [me]: next }
+    tell()
+  }
   return error
 }
 
-export function usePack() {
+// No owner means "mine"
+export function usePack(owner) {
   return useSyncExternalStore((update) => {
     listeners.add(update)
     return () => listeners.delete(update)
-  }, () => pack)
+  }, () => packs[owner ?? me] ?? 'original')
 }
