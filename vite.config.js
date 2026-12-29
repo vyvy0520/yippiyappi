@@ -10,6 +10,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: { importScripts: ['push-sw.js'] },
       includeAssets: ['apple-touch-icon.png'],
       // Only the app's own files are saved on the phone.
       // Diaries, photos and logins from Supabase are never cached here.

@@ -1,3 +1,4 @@
+import { disablePush, enablePush } from '../lib/push.js'
 import PackPicker from '../components/PackPicker.jsx'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -80,6 +81,14 @@ export default function Profile() {
     const before = reminder
     setReminder(next)
     run(async () => {
+      if (next.on) {
+        try {
+          await enablePush()
+        } catch (e) {
+          setReminder(before)
+          throw e
+        }
+      }
       const { error } = await supabase.auth.updateUser({
         data: { reminder_on: next.on, reminder_time: next.time, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },
       })
@@ -92,6 +101,7 @@ export default function Profile() {
 
   async function logout() {
     if (!window.confirm('Log out of YippiYappi?')) return
+    await disablePush()
     const { error } = await supabase.auth.signOut({ scope: 'local' })
     if (error) return setMessage('Could not log out: ' + error.message)
     navigate('/')
@@ -144,7 +154,7 @@ export default function Profile() {
               <input type="time" value={reminder.time} disabled={!reminder.on || busy} onChange={(e) => e.target.value && setReminder({ ...reminder, time: e.target.value })}
                 onBlur={() => reminder.on && saveReminder(reminder)} className="rounded-xl bg-cream px-3 py-1 text-base disabled:opacity-40" />
             </label>
-            <p className="mt-1 text-[11px] opacity-60">Your choice is saved. Notifications are not being sent yet.</p>
+            <p className="mt-1 text-[11px] opacity-60">Add YippiYappi to your home screen, then switch this on ♡</p>
           </section>
         </>
       )}
