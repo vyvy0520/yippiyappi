@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
+import Splash from '../components/Splash.jsx'
 import { supabase } from '../lib/supabase.js'
 import Buddies from '../components/Buddies.jsx'
 
@@ -35,6 +36,10 @@ export default function Login() {
     setBusy(false)
     setError(error.code === 'invalid_credentials' ? 'Hmm, that’s not quite you… check your name and birthday?' : 'Oopsie, couldn’t get in: ' + error.message)
   }
+
+  const [splash, setSplash] = useState(step === 0)
+  const endSplash = useCallback(() => setSplash(false), [])
+  if (splash) return <Splash onDone={endSplash} />
 
   const ready = step === 0 || (step === 1 ? name.trim() : birthday)
 
