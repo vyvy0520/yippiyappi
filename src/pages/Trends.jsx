@@ -154,7 +154,7 @@ function Counts({ list, mode }) {
         <text x="100" y={mode === 'gauge' ? 128 : 107} textAnchor="middle" fontSize="20" fontWeight="800" fill="currentColor">{list.length}</text>
       </svg>
       <div className="grid grid-cols-4 gap-2 text-center text-[10px]">
-        {data.map((d) => <div key={d.id}><MoodFace mood={d} className="mx-auto size-9" />{d.label} {d.emoji}<br /><b>{d.n}</b></div>)}
+        {data.map((d) => <div key={d.id}><MoodFace mood={d} className="mx-auto size-9" />{d.label}<br /><b>{d.n}</b></div>)}
       </div>
     </>
   )

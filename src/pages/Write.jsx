@@ -10,7 +10,20 @@ import MoodPicker from '../components/MoodPicker.jsx'
 
 const hints = ['Wanna tell me about your day?', 'What’s going on in that little head of yours?', 'No pressure, just let it out…', 'Anything you’d like to get off your chest?']
 
+const goodbyes = {
+  happy: 'Yippiiiiiiiii',
+  loved: 'Is it because of {friend} that you feel lovey dovey? :D',
+  tired: 'Maybe you need more sleep, or a cup of bbt',
+  okay: 'Uhhh... I don’t even know how I feel today as well',
+  sad: 'T_T things will get better soon',
+  anxious: 'Everything everywhere all at once...?',
+  angry: 'It’s ok, it’s fine, gwenchana',
+  calm: 'You did good.',
+}
+
 export default function Write() {
+  const [doneId, setDoneId] = useState('')
+  const [friend, setFriend] = useState('your friend')
   // A different gentle nudge each time you open the page
   const [hint] = useState(() => hints[Math.floor(Math.random() * hints.length)])
   const { moodId } = useParams()
@@ -33,6 +46,17 @@ export default function Write() {
   const [changed, setChanged] = useState(false)
   const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
+
+  // auto next: fly to the calendar after 3 seconds
+  useEffect(() => {
+    if (!doneId) return
+    const timer = setTimeout(() => {
+      const box = document.getElementById('done-face').firstElementChild.getBoundingClientRect()
+      const text = document.querySelector('[role="status"]').textContent
+      navigate('/', { state: { fly: { mood: moodPick, date: today, text, x: box.left, y: box.top, w: box.width } } })
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [doneId, navigate, moodPick, today])
 
   useEffect(() => {
     let current = true
@@ -71,6 +95,7 @@ export default function Write() {
   }
 
   function discard() {
+    if (doneId) return navigate('/')
     if (!changed || window.confirm('Sooo, toss your little changes?')) navigate('/')
   }
 
@@ -99,7 +124,9 @@ export default function Write() {
       // Delete pictures you took out of the entry
       const removed = saved.filter((p) => !keep.includes(p))
       if (removed.length) await supabase.storage.from('photos').remove(removed)
-      navigate('/entry/' + data.id)
+      const { data: others } = await supabase.from('profiles').select('display_name').neq('id', auth.session.user.id).limit(1)
+      if (others?.[0]) setFriend(others[0].display_name)
+      setDoneId(data.id)
     } catch (e) {
       if (uploaded.length) await supabase.storage.from('photos').remove(uploaded)
       setError('Not saved: ' + e.message)
@@ -108,6 +135,19 @@ export default function Write() {
   }
 
   const round = 'size-12 rounded-full text-2xl shadow-md disabled:opacity-40'
+  // Published: only the two buttons, your mood and a little message
+  if (doneId)
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between">
+          <button type="button" aria-label="Back to calendar" onClick={() => navigate('/')} className={round + ' bg-white'}>✕</button>
+        </div>
+        <header className="flex flex-col items-center">
+          <span id="done-face"><MoodFace mood={mood} className="w-24" /></span>
+        </header>
+        <p role="status" className="page-in text-center text-xl font-extrabold">{goodbyes[mood.id].replace('{friend}', friend)}</p>
+      </div>
+    )
   return (
     <div className="flex flex-col gap-4">
       <div className="flex justify-between">
@@ -121,7 +161,7 @@ export default function Write() {
         {picking && (
           <MoodPicker onClose={() => setPicking(false)} onPick={(m) => { setMoodPick(m.id); setChanged(true); setPicking(false) }} />
         )}
-        <h1 className="font-title text-3xl">{mood.label} {mood.emoji}</h1>
+        <h1 className="font-title text-3xl">{mood.label}</h1>
         <p>{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
       </header>
       {status !== 'ready' && !error && <p className="text-center">{status === 'saving' ? 'Tucking it in…' : 'Loading…'}</p>}

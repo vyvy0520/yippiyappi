@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
+import FlyToDay from '../components/FlyToDay.jsx'
 import { supabase } from '../lib/supabase.js'
 import { moods } from '../data/moods.js'
 import MoodFace from '../components/MoodFace.jsx'
@@ -10,7 +11,12 @@ const findMood = (id) => moods.find((m) => m.id === id)
 
 export default function MyDiary() {
   const navigate = useNavigate()
-  const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1))
+  const fly = useLocation().state?.fly
+  const [month, setMonth] = useState(() => {
+    // Open the month of the diary you just published
+    const d = fly ? new Date(fly.date + 'T12:00') : new Date()
+    return new Date(d.getFullYear(), d.getMonth(), 1)
+  })
   const [entries, setEntries] = useState(null)
   const [error, setError] = useState('')
   const [bubble, setBubble] = useState('')
@@ -69,7 +75,7 @@ export default function MyDiary() {
           const side = column < 2 ? 'left-0' : column > 4 ? 'right-0' : 'left-1/2 -translate-x-1/2'
           return (
             <div key={date} className="relative">
-              <button type="button" disabled={!entries} onClick={() => tap(date, list)} aria-label={date + ', ' + list.length + ' moods'}
+              <button type="button" data-date={date} disabled={!entries} onClick={() => tap(date, list)} aria-label={date + ', ' + list.length + ' moods'}
                 className="flex aspect-square w-full items-center justify-center">
                 {list.length ? <MoodFace mood={findMood(list.at(-1).mood)} className="w-full" />
                   : <span className="flex size-4/5 items-center justify-center rounded-full border-2 border-lavender">{i + 1}</span>}
@@ -87,6 +93,7 @@ export default function MyDiary() {
           )
         })}
       </div>
+      {fly && <FlyToDay fly={fly} ready={!!entries || !!error} onDone={() => navigate('/', { replace: true, state: null })} />}
       {error && <p role="alert" className="text-rose">Could not load: {error}</p>}
       {!entries && !error && <p className="text-center">Gathering your little days…</p>}
       {picking && <MoodPicker onClose={() => setPicking('')} onPick={(x) => navigate('/write/' + x.id + '?date=' + picking)} />}
