@@ -8,7 +8,6 @@ import MyDiary from './pages/MyDiary.jsx'
 import Write from './pages/Write.jsx'
 import Read from './pages/Read.jsx'
 import Trends from './pages/Trends.jsx'
-import Records from './pages/Records.jsx'
 import Feed from './pages/Feed.jsx'
 import Profile from './pages/Profile.jsx'
 
@@ -37,7 +36,6 @@ export default function App() {
       <main key={pathname} className="page-in">
         <Routes>
           <Route path="/" element={<MyDiary />} />
-          <Route path="/records" element={<Records />} />
           <Route path="/trends" element={<Trends />} />
           <Route path="/write/:moodId" element={<Write />} />
           <Route path="/entry/:id" element={<Read />} />
