@@ -1,3 +1,4 @@
+import { useRemembered } from '../lib/memory.js'
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { links } from '../lib/photos.js'
@@ -13,7 +14,7 @@ const grid = {
 }
 
 export default function Feed() {
-  const [posts, setPosts] = useState(null)
+  const [posts, setPosts] = useRemembered('feed')
   const [error, setError] = useState('')
   const [friend, setFriend] = useState('Friend')
 

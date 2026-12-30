@@ -12,9 +12,15 @@ export async function shrink(file) {
 }
 
 // Photos are private, so we ask for links that expire after an hour
+const saved = new Map()
+
 export async function links(paths) {
-  if (!paths.length) return []
-  const { data, error } = await supabase.storage.from('photos').createSignedUrls(paths, 3600)
-  if (error) throw error
-  return data.map((d, i) => ({ path: paths[i], url: d.signedUrl }))
+  const old = Date.now() - 50 * 60 * 1000
+  const missing = paths.filter((p) => !(saved.get(p)?.at > old))
+  if (missing.length) {
+    const { data, error } = await supabase.storage.from('photos').createSignedUrls(missing, 3600)
+    if (error) throw error
+    data.forEach((d, i) => saved.set(missing[i], { url: d.signedUrl, at: Date.now() }))
+  }
+  return paths.map((p) => ({ path: p, url: saved.get(p).url }))
 }

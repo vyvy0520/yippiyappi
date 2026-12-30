@@ -81,3 +81,8 @@ input, textarea, select { font-size: max(16px, 1em) !important; }
 .mood-pop { animation: mood-fly 0.4s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; will-change: transform; }
 @keyframes mood-fly { from { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mood-pop { animation: none; } }
+
+/* one smooth movement for the mood circle */
+.mood-ring { animation: mood-ring 0.25s ease-out; }
+@keyframes mood-ring { from { transform: scale(0.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mood-ring { animation: none; } }

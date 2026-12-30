@@ -1,3 +1,4 @@
+import { recall, remember } from '../lib/memory.js'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import FlyToDay from '../components/FlyToDay.jsx'
@@ -30,7 +31,7 @@ export default function MyDiary() {
   useEffect(() => {
     let current = true
     async function load() {
-      setEntries(null)
+      setEntries(fly ? null : (recall('month-' + year + '-' + m) ?? null))
       setError('')
       const { data: auth } = await supabase.auth.getSession()
       const { data, error } = await supabase.from('entries').select('id, mood, entry_date')
@@ -40,7 +41,7 @@ export default function MyDiary() {
         .order('created_at')
       if (!current) return
       if (error) setError(error.message)
-      else setEntries(data)
+      else setEntries(remember('month-' + year + '-' + m, data))
     }
     load()
     return () => { current = false }

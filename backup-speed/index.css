@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&family=Courier+Prime&family=EB+Garamond&family=Gelasio&family=Libre+Baskerville&family=Open+Sans&family=Roboto&family=Shadows+Into+Light&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat&family=Patrick+Hand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+/* Emmo colours and fonts. Use them as bg-cream, text-plum, font-title, etc. */
+@theme {
+  --color-cream: #fff8ee;
+  --color-blush: #ffd6e4;
+  --color-lavender: #e4d9fb;
+  --color-sky: #d5ecfb;
+  --color-plum: #4b3560;
+  --color-rose: #b83d6f;
+  --font-title: 'Fraunces', Georgia, serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-cream);
+  color: var(--color-plum);
+  font-family: var(--font-body);
+}
+
+.page-in { animation: page-in 0.3s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }
+
+.mood-pop { animation: mood-pop 0.55s cubic-bezier(0.3, 1.4, 0.6, 1) backwards; }
+@keyframes mood-pop { from { left: 50%; top: 50%; opacity: 0; scale: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .mood-pop { animation: none; } }
+
+/* notebook theme */
+:root {
+  --color-cream: #f4f3ec;
+  --color-plum: #3a3a3a;
+  --color-rose: #4a7fc4;
+  --color-blush: #fbe3df;
+  --color-lavender: #e6e3d6;
+  --color-sky: #cfe0f3;
+  --font-title: 'Nunito', system-ui, sans-serif;
+}
+body {
+  background-image: linear-gradient(#0000000a 1px, transparent 1px), linear-gradient(90deg, #0000000a 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* A highlighter stripe under page titles */
+h1.font-title {
+  font-weight: 800;
+  text-decoration: underline var(--color-sky) 0.4em;
+  text-underline-offset: -0.1em;
+}
+/* Light bottom bar with a charcoal plus button */
+nav { background: #fbfaf5 !important; border-top: 1.5px solid #e2dfd3; }
+nav a { color: #a5a298 !important; }
+nav a[aria-current='page'] { color: #3a3a3a !important; }
+nav button { background: #3a3a3a !important; color: #fff !important; border-color: #fbfaf5 !important; }
+
+/* matching cards */
+.shadow-sm { box-shadow: none; border: 2px solid var(--color-plum); border-radius: 4px; background-color: #f7f5ec; }
+header.sticky { background-color: var(--color-cream); background-image: linear-gradient(#0000000a 1px, transparent 1px), linear-gradient(90deg, #0000000a 1px, transparent 1px); background-size: 24px 24px; border-bottom: 2px solid var(--color-plum); border-radius: 0; box-shadow: none; text-align: center; }
+header.sticky a { display: block; text-align: left; }
+
+/* same headers */
+.page-title { margin: 0; font-size: 1.75rem; line-height: 2.5rem; font-weight: 800; text-align: left; text-decoration: underline var(--color-sky) 0.4em; text-underline-offset: -0.1em; }
+header.sticky { border-bottom: 0; }
+span.rounded-full.border-lavender { background-color: #e3dfce; border-color: #e3dfce; }
+
+/* plain background */
+body, header.sticky { background-image: none; }
+
+/* no zooming */
+html, body { touch-action: pan-x pan-y; }
+input, textarea, select { font-size: max(16px, 1em) !important; }
+
+/* solid stripe */
+.page-title, h1.font-title { text-decoration-skip-ink: none; }
+
+/* smooth moods: only move and fade, which phones draw quickly */
+.mood-pop { animation: mood-fly 0.4s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; will-change: transform; }
+@keyframes mood-fly { from { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mood-pop { animation: none; } }

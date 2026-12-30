@@ -1,3 +1,4 @@
+import { useRemembered } from '../lib/memory.js'
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { moods } from '../data/moods.js'
@@ -227,7 +228,7 @@ function Insights({ entries }) {
 }
 
 export default function Trends() {
-  const [entries, setEntries] = useState(null)
+  const [entries, setEntries] = useRemembered('trends')
   const [error, setError] = useState('')
 
   useEffect(() => {
