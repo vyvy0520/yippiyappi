@@ -91,3 +91,6 @@ input, textarea, select { font-size: max(16px, 1em) !important; }
 .mood-one { animation: mood-one 0.35s ease-out backwards; will-change: transform, opacity; }
 @keyframes mood-one { from { transform: translate3d(var(--dx), var(--dy), 0) scale(0.3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mood-one { animation: none; } }
+
+/* quick pages */
+.page-in { animation-duration: 0.12s; }

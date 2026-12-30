@@ -16,7 +16,7 @@ const grid = {
 export default function Feed() {
   const [posts, setPosts] = useRemembered('feed')
   const [error, setError] = useState('')
-  const [friend, setFriend] = useState('Friend')
+  const [friend, setFriend] = useRemembered('friend')
 
   useEffect(() => {
     let current = true
@@ -48,7 +48,7 @@ export default function Feed() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="page-title">{friend}’s Story <svg viewBox="0 0 24 24" className="inline size-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20C-3 11 5-1 12 7c7-8 15 4 0 13z" /></svg></h1>
+      <h1 className="page-title">{friend ? friend + '’s Story' : 'Story'} <svg viewBox="0 0 24 24" className="inline size-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20C-3 11 5-1 12 7c7-8 15 4 0 13z" /></svg></h1>
       {error && <p role="alert" className="text-rose">{error}</p>}
       {!posts && !error && <p className="text-center">Peeking at their days…</p>}
       {posts?.length === 0 && <p className="text-center">Nothing here yet… just quiet little days ♡</p>}

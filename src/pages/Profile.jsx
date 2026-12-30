@@ -1,3 +1,4 @@
+import { recall, useRemembered } from '../lib/memory.js'
 import { disablePush, enablePush } from '../lib/push.js'
 import PackPicker from '../components/PackPicker.jsx'
 import { useEffect, useState } from 'react'
@@ -9,10 +10,11 @@ const card = 'rounded-2xl bg-white p-3 shadow-sm'
 
 export default function Profile() {
   const navigate = useNavigate()
-  const [me, setMe] = useState(null)
-  const [name, setName] = useState('')
+  const [me, setMe] = useRemembered('me')
+  const [name, setName] = useState(() => recall('me')?.display_name ?? '')
   const [editing, setEditing] = useState(false)
-  const [reminder, setReminder] = useState({ on: false, time: '21:00' })
+  const [savedReminder, setReminder] = useRemembered('reminder')
+  const reminder = savedReminder ?? { on: false, time: '21:00' }
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
 
