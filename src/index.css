@@ -69,3 +69,7 @@ span.rounded-full.border-lavender { background-color: #e3dfce; border-color: #e3
 
 /* plain background */
 body, header.sticky { background-image: none; }
+
+/* no zooming */
+html, body { touch-action: pan-x pan-y; }
+input, textarea, select { font-size: max(16px, 1em) !important; }

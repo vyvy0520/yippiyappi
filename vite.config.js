@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      workbox: { importScripts: ['push-sw.js'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,webp,png,svg}'], importScripts: ['push-sw.js'] },
       includeAssets: ['hehe.png'],
       // Only the app's own files are saved on the phone.
       // Diaries, photos and logins from Supabase are never cached here.
@@ -20,8 +20,8 @@ export default defineConfig({
         description: 'Our little diary',
         start_url: '/',
         display: 'standalone',
-        background_color: '#f4f3ec',
-        theme_color: '#f4f3ec',
+        background_color: '#fdfdfd',
+        theme_color: '#fdfdfd',
         icons: [{ src: 'hehe.png', sizes: '512x512', type: 'image/png' }],
       },
     }),

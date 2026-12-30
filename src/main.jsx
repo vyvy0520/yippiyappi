@@ -13,3 +13,6 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>,
 )
+
+// iPhone ignores the zoom setting, so pinching is stopped here too
+document.addEventListener('gesturestart', (event) => event.preventDefault())
