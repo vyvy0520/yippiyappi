@@ -73,3 +73,6 @@ body, header.sticky { background-image: none; }
 /* no zooming */
 html, body { touch-action: pan-x pan-y; }
 input, textarea, select { font-size: max(16px, 1em) !important; }
+
+/* solid stripe */
+.page-title, h1.font-title { text-decoration-skip-ink: none; }
