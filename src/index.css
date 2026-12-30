@@ -86,3 +86,8 @@ input, textarea, select { font-size: max(16px, 1em) !important; }
 .mood-ring { animation: mood-ring 0.25s ease-out; }
 @keyframes mood-ring { from { transform: scale(0.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mood-ring { animation: none; } }
+
+/* faces travel out from the middle, one at a time */
+.mood-one { animation: mood-one 0.35s ease-out backwards; will-change: transform, opacity; }
+@keyframes mood-one { from { transform: translate3d(var(--dx), var(--dy), 0) scale(0.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mood-one { animation: none; } }

@@ -4,7 +4,9 @@ import { moods } from '../data/moods.js'
 import MoodFace from './MoodFace.jsx'
 
 export default function MoodPicker({ onPick, onClose }) {
+  const [ready, setReady] = useState(false)
   const [chosen, setChosen] = useState('')
+  const ring = useRef(null)
   const timer = useRef()
 
   useEffect(() => {
@@ -16,29 +18,45 @@ export default function MoodPicker({ onPick, onClose }) {
       document.body.style.overflow = ''
     }
   }, [onClose])
-  useEffect(() => () => clearTimeout(timer.current), [])
+
+  // Load every face first, then start. Never wait longer than 0.4 seconds.
+  useEffect(() => {
+    let current = true
+    const start = () => requestAnimationFrame(() => current && setReady(true))
+    const pictures = [...ring.current.querySelectorAll('img')]
+    Promise.all(pictures.map((img) => img.decode().catch(() => {}))).then(start)
+    const giveUp = setTimeout(start, 400)
+    return () => {
+      current = false
+      clearTimeout(giveUp)
+      clearTimeout(timer.current)
+    }
+  }, [])
 
   function choose(mood) {
     if (chosen) return
     setChosen(mood.id)
-    timer.current = setTimeout(() => onPick(mood), 420)
+    timer.current = setTimeout(() => onPick(mood), 380)
   }
   const fade = 'transition-opacity duration-300 ' + (chosen ? 'opacity-0' : '')
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label="Choose your mood" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-cream">
-      <div className="@container mood-ring relative aspect-square w-[min(94vw,26rem,75dvh)]">
+      <div ref={ring} className="@container relative aspect-square w-[min(94vw,26rem,75dvh)]">
         <p className={'absolute top-1/2 left-1/2 w-2/5 -translate-x-1/2 -translate-y-1/2 text-center text-lg font-extrabold ' + fade}>
           How’s your little heart today?
         </p>
         {moods.map((mood, i) => {
           const angle = (i / moods.length) * 2 * Math.PI - Math.PI / 2
-          const look = !chosen ? 'active:scale-90' : chosen === mood.id ? 'scale-125' : 'scale-75 opacity-0'
+          const picked = !chosen ? '' : chosen === mood.id ? 'scale-125' : 'scale-75 opacity-0'
           return (
             <button key={mood.id} type="button" aria-label={mood.label} onClick={() => choose(mood)}
-              className={'absolute flex w-1/4 -translate-x-1/2 -translate-y-1/2 justify-center rounded-full transition-[scale,opacity] duration-300 ease-out ' + look}
-              style={{ left: 50 + 37 * Math.cos(angle) + '%', top: 50 + 37 * Math.sin(angle) + '%', '--dx': -37 * Math.cos(angle) + 'cqw', '--dy': -37 * Math.sin(angle) + 'cqw', animationDelay: i * 25 + 'ms' }}>
-              <MoodFace mood={mood} className="w-4/5" />
+              className={'absolute flex w-1/4 -translate-x-1/2 -translate-y-1/2 justify-center transition-[scale,opacity] duration-300 ' + picked}
+              style={{ left: 50 + 37 * Math.cos(angle) + '%', top: 50 + 37 * Math.sin(angle) + '%' }}>
+              <span className={'block w-4/5 ' + (ready ? 'mood-one' : 'opacity-0')}
+                style={{ '--dx': -37 * Math.cos(angle) + 'cqw', '--dy': -37 * Math.sin(angle) + 'cqw', animationDelay: i * 60 + 'ms' }}>
+                <MoodFace mood={mood} className="block w-full" />
+              </span>
             </button>
           )
         })}
