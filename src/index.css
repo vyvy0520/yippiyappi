@@ -76,3 +76,8 @@ input, textarea, select { font-size: max(16px, 1em) !important; }
 
 /* solid stripe */
 .page-title, h1.font-title { text-decoration-skip-ink: none; }
+
+/* smooth moods: only move and fade, which phones draw quickly */
+.mood-pop { animation: mood-fly 0.4s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; will-change: transform; }
+@keyframes mood-fly { from { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mood-pop { animation: none; } }
